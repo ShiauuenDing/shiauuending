@@ -31,6 +31,18 @@
         .videos img { aspect-ratio: 16 / 9; }
         .albums img { aspect-ratio: 1; }
         .albums span { font-size: .875rem; text-decoration: underline; }
+        /* Balanced proportions: one 4-column grid for every section */
+        @media (min-width: 992px) {
+            .videos, .albums, .section_events .grid-container {
+                display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; align-items: start; }
+            .track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; padding: .5rem 0; }
+            .track audio { max-width: none; height: 40px; }
+            .section_events .grid-container a .recording-component-grid-item { width: 100%; height: auto; margin: 0; }
+            .section_events .grid-container a img.articles-img,
+            .section_events .grid-container a img.interview-img {
+                width: 100%; max-width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+            img[src*="soundcloud"] { display: block; width: 100%; max-width: 720px; height: auto; }
+        }
     </style>
 </head>
 <body>
